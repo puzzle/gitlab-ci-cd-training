@@ -2,13 +2,19 @@
 
 GitLab CI/CD Training Description
 
-
 ## Content Sections
 
 The training content resides within the [content](content) directory.
 
 The main part are the labs, which can be found at [content/en/docs](content/en/docs).
 
+### Additional Shared Functionality Topics
+
+In addition to the core labs, the following reusable CI/CD patterns are documented:
+
+- **Parallel Matrix Jobs (`parallel:matrix`):** Running identical job logic in parallel across multiple variable combinations (versions, OSs, targets) and how it compares to separate jobs or `extends` in the same stage.
+- **Parent-Child Pipelines:** Splitting large or monorepo `.gitlab-ci.yml` configurations into modular sub-pipelines, including static/dynamic triggers and variable/artifact sharing (`dotenv`, `needs:pipeline`, `needs:project`).
+- **CI/CD Component Project:** How to structure, test, version, and share reusable CI/CD components and standardized security configurations.
 
 ## Hugo
 
@@ -29,12 +35,10 @@ The default configuration uses the acend setup from [config/_default](config/_de
 Alternatively you can use the Puzzle setup from [config/puzzle](config/puzzle/config.toml), which is enabled with
 `--environment puzzle`.
 
-
 ### Docsy theme usage
 
 * [Official docsy documentation](https://www.docsy.dev/docs/)
 * [Docsy Plus](https://github.com/acend/docsy-plus/)
-
 
 ### Update submodules for theme updates
 
@@ -44,9 +48,7 @@ Run the following command to update all submodules with their newest upstream ve
 git submodule update --remote
 ```
 
-
 ### Shortcode usage
-
 
 #### `onlyWhen` and `onlyWhenNot`
 
@@ -67,7 +69,6 @@ This is only rendered when `enabledModule` in `config.toml` **does not** contain
 {{% /onlyWhenNot %}}
 ```
 
-
 ## Build using Docker
 
 Build the image:
@@ -81,7 +82,6 @@ Run it locally:
 ```bash
 docker run -i -p 8080:8080 puzzle/gitlab-ci-cd-training
 ```
-
 
 ## How to develop locally
 
@@ -128,9 +128,7 @@ Add the quota to the test namespace:
 kubectl apply -f object-count-quota.yaml -n <namespace>
 ```
 
-
 ## Github Actions
-
 
 ### Build
 
@@ -142,13 +140,11 @@ The [build action](.github/workflows/build.yaml) is fired on Pull Requests does 
 * Triggers a redeployment
 * Comments in the PR where the PR Environments can be found
 
-
 ### PR Cleanup
 
 The [pr-cleanup action](.github/workflows/pr-cleanup.yaml) is fired when Pull Requests are closed and does the following
 
 * Uninstalls PR Helm Release
-
 
 ### Push Main
 
@@ -158,7 +154,6 @@ The [push main action](.github/workflows/push-main.yaml) is fired when a commit 
 * deploys the built container images to the container registry
 * Deploys the main Version on k8s using helm
 * Triggers a redeployment
-
 
 ## Helm
 
@@ -173,7 +168,6 @@ For debugging purposes use the `--dry-run` parameter
 ```bash
 helm install --dry-run --repo https://acend.github.io/helm-charts/  <release> acend-training-chart --values helm-chart/values.yaml -n <namespace>
 ```
-
 
 ## Contributions
 

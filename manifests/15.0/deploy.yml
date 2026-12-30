@@ -1,0 +1,14 @@
+  inputs:
+    stage:
+      default: deploy
+    environment:
+      default: production
+      
+--- 
+deploy-job:
+  stage: $[[ inputs.stage ]]
+  script:
+    - echo "Deploying $APP_NAME to $[[ inputs.environment ]]"
+    - echo "Deploy URL: $DEPLOY_URL"
+  environment:
+    name: $[[ inputs.environment ]]
