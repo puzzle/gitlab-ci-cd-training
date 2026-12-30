@@ -23,9 +23,9 @@ The pipeline has basically two parts, the header with global settings followed b
 There exist two basic concepts within the pipeline, jobs and stages.
 
 
-**Jobs**, which define what to do. For example, jobs that compile or test code.
+**Jobs**, which define **what** to do. For example, jobs that compile or test code.
 
-**Stages**, which define when to run the jobs. For example, stages that run tests after stages that compile the code. Beware that every job in the same stage is running concurrently.
+**Stages**, which define **when** to run the jobs. For example, stages that run tests after stages that compile the code. Beware that every job in the same stage is running concurrently.
 
 Let's create a minimal pipeline. First we need to change to the correct directory, the root directory of the cloned repository. (from [Lab 1.3](../../01/getting_started/#task-13-clone-the-git-repository))
 
@@ -35,7 +35,7 @@ Open GitBash Terminal and change the directory:
 cd <root-directory-of-the-git-repo>
 ```
 {{% alert title="Info" color="primary" %}}
-Replace `<root-directory-of-the-git-repo>` with the actual path to the cloned repository. eg. `~/gitlabcicd-training/example-spring-boot-helloworld`
+Replace `<root-directory-of-the-git-repo>` with the actual path to the cloned repository. eg. `~/gitlabcicd-training/example-spring-boot-for-training`
 {{% /alert %}}
 
 Create a new file `.gitlab-ci.yml` and add the following content to it. It must be located directly in the root directory of the repository.
@@ -49,6 +49,10 @@ vim .gitlab-ci.yml
 
 {{% alert title="Info" color="primary" %}}
 You can also use your favorite editor instead of `vim`.
+
+Alternatively, you can work directly in GitLab. Just go to Build → Pipeline editor → Start building.
+
+Working in the Pipeline Editor makes things easier because it checks your syntax, helps you find the right keywords quickly, and manages whitespace/indentation for you.
 {{% /alert %}}
 
 Commit and push the changes.

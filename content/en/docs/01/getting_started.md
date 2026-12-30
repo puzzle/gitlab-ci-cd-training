@@ -6,7 +6,7 @@ sectionnumber: 1
 
 In this lab we're going to show you some basic GitLab CI concepts and commands.
 
-For the lab we use the [example-spring-boot-helloworld](https://github.com/appuio/example-spring-boot-helloworld) Java project. We're going to show how to test, build and deploy this sample application within a GitLab CI pipeline.
+For the lab we use the [example-spring-boot-for-training](https://github.com/appuio/example-spring-boot-for-training) Java project. We're going to show how to test, build and deploy this sample application within a GitLab CI pipeline.
 
 The lab covers several topics such as:
 
@@ -38,13 +38,13 @@ Explore the different elements in the web console:
 
 ## Task {{% param sectionnumber %}}.2: Create the GitLab Project
 
-Open GitLab click `New project/repository` --> `Import Project` and select **`Repo by URL`**.
+Open GitLab click `New project/repository` --> `Import Project` and select **`Import repository by URL`**.
 
 {{% alert title="Hint" color="primary" %}}
 You can also use the main navigation. `Menu` --> `Projects` --> `Create new project` --> `Import Project`
 {{% /alert %}}
 
-* **Git repository URL**: https://github.com/appuio/example-spring-boot-helloworld.git
+* **Git repository URL**: https://github.com/puzzle/example-spring-boot-for-training.git
 * **Username & Password**: Leave empty
 * **Project name**: Choose a unique name, e.g. prefix with your username
 * **Project URL**: <!-- TODO -->
@@ -68,13 +68,13 @@ The new created repository is the base for the following labs. During the hands-
 
 Therefore, we recommend you clone the repository to your local machine and make the changes locally, then commit and push them like you learned in the git training yesterday.
 
-1. Open the Repository / Project view and click the blue `Clone` button.
-1. Copy the `Https` url to your Clipboard (eg. `https://gitlab.com/<group>/example-spring-boot-helloworld.git`)
+1. Open the Repository / Project view and click the `Code` button.
+1. Copy the `Clone with HTTPS` url to your Clipboard (eg. `https://gitlab.com/<group>/example-spring-boot-for-training.git`)
 1. Open your preferred command line (GitBash on Windows) and navigate into your projects directory and create a directory for the contents of this lab  for example `gitlabcicd-training`.
    * `mkdir ~/gitlabcicd-training`
 1. Change into the newly created directory and clone your Repository
    * `cd ~/gitlabcicd-training`
-   * `git clone https://gitlab.com/<group>/example-spring-boot-helloworld.git`
+   * `git clone https://gitlab.com/<group>/example-spring-boot-for-training.git`
 
 
 {{% alert title="Info" color="primary" %}}

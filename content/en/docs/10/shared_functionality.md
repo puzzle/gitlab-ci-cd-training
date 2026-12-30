@@ -25,6 +25,7 @@ You can’t use YAML anchors across different YAML files sourced by include. You
 | file      | Include a file from a different project repository.            |
 | remote    | Include a file from a remote URL. Must be publicly accessible. |
 | template  | Include templates that are provided by GitLab.                 |
+| component | Include a reusable, versioned CI/CD component (from the CI/CD Catalog or another repository).|
 
 
 ## Task {{% param sectionnumber %}}.2: Shared functionality Lab
@@ -47,6 +48,6 @@ Updated `.gitlab-ci.yml` file for this lab:
 
 {{< details title="show solution" mode-switcher="normalexpertmode" >}}
 
-{{% readAndHighlight file="/manifests/10.0/.gitlab-ci.yml" code="true" lang="yaml" highlight="hl_lines=8-10 74-83" %}}
+{{% readAndHighlight file="/manifests/10.0/.gitlab-ci.yml" code="true" lang="yaml" highlight="hl_lines=8-11 21-25 92-99" %}}
 
 {{< /details >}}

@@ -2,18 +2,19 @@
 
 GitLab CI/CD Training Description
 
-
-## Techlab last given
-
-26.10.2023
-
-
 ## Content Sections
 
 The training content resides within the [content](content) directory.
 
 The main part are the labs, which can be found at [content/en/docs](content/en/docs).
 
+### Additional Shared Functionality Topics
+
+In addition to the core labs, the following reusable CI/CD patterns are documented:
+
+- **Parallel Matrix Jobs (`parallel:matrix`):** Running identical job logic in parallel across multiple variable combinations (versions, OSs, targets) and how it compares to separate jobs or `extends` in the same stage.
+- **Parent-Child Pipelines:** Splitting large or monorepo `.gitlab-ci.yml` configurations into modular sub-pipelines, including static/dynamic triggers and variable/artifact sharing (`dotenv`, `needs:pipeline`, `needs:project`).
+- **CI/CD Component Project:** How to structure, test, version, and share reusable CI/CD components and standardized security configurations.
 
 ## Hugo
 
@@ -34,12 +35,10 @@ The default configuration uses the acend setup from [config/_default](config/_de
 Alternatively you can use the Puzzle setup from [config/puzzle](config/puzzle/config.toml), which is enabled with
 `--environment puzzle`.
 
-
 ### Docsy theme usage
 
 * [Official docsy documentation](https://www.docsy.dev/docs/)
 * [Docsy Plus](https://github.com/acend/docsy-plus/)
-
 
 ### Update submodules for theme updates
 
@@ -49,9 +48,7 @@ Run the following command to update all submodules with their newest upstream ve
 git submodule update --remote
 ```
 
-
 ### Shortcode usage
-
 
 #### `onlyWhen` and `onlyWhenNot`
 
@@ -68,17 +65,16 @@ In order to only render text if **all** of multiple conditions do not apply simp
 {{% onlyWhenNot variant1 %}}
 {{% onlyWhenNot variant2 %}}
 This is only rendered when `enabledModule` in `config.toml` **does not** contain `variant1` **nor** `variant2`.
-{{% /onlyWhen %}}
-{{% /onlyWhen %}}
+{{% /onlyWhenNot %}}
+{{% /onlyWhenNot %}}
 ```
-
 
 ## Build using Docker
 
 Build the image:
 
 ```bash
-docker build <--build-arg TRAINING_HUGO_ENV=...> -t puzzle/gitlab-ci-cd-training .
+docker build [--build-arg TRAINING_HUGO_ENV=...] -t puzzle/gitlab-ci-cd-training .
 ```
 
 Run it locally:
@@ -87,22 +83,21 @@ Run it locally:
 docker run -i -p 8080:8080 puzzle/gitlab-ci-cd-training
 ```
 
-
 ## How to develop locally
 
 To develop locally we don't want to rebuild the entire container image every time something changed, and it is also important to use the same hugo versions like in production.
 We simply mount the working directory into a running container, where hugo is started in the server mode.
 
 ```bash
-export HUGO_VERSION=$(grep "FROM klakegg/hugo" Dockerfile | sed 's/FROM klakegg\/hugo://g' | sed 's/ AS builder//g')
-docker run --rm --interactive --publish 8080:8080 -v $(pwd):/src klakegg/hugo:${HUGO_VERSION} server -p 8080 --bind 0.0.0.0
+export HUGO_VERSION=$(grep "FROM ghcr.io/gohugoio/hugo" Dockerfile | sed 's/FROM ghcr.io\/gohugoio\/hugo://g' | sed 's/ AS builder//g')
+docker run --rm --interactive --publish 8080:8080 -v $(pwd):/src ghcr.io/gohugoio/hugo:${HUGO_VERSION} server -p 8080 --bind 0.0.0.0
 ```
 
 use the following command to set the hugo environment
 
 ```bash
-export HUGO_VERSION=$(grep "FROM klakegg/hugo" Dockerfile | sed 's/FROM klakegg\/hugo://g' | sed 's/ AS builder//g')
-docker run --rm --interactive --publish 8080:8080 -v $(pwd):/src klakegg/hugo:${HUGO_VERSION} server --environment=<environment> -p 8080 --bind 0.0.0.0
+export HUGO_VERSION=$(grep "FROM ghcr.io/gohugoio/hugo" Dockerfile | sed 's/FROM ghcr.io\/gohugoio\/hugo://g' | sed 's/ AS builder//g')
+docker run --rm --interactive --publish 8080:8080 -v $(pwd):/src ghcr.io/gohugoio/hugo:${HUGO_VERSION} server --environment=<environment> -p 8080 --bind 0.0.0.0
 ```
 
 
@@ -121,8 +116,7 @@ npm run mdlint
 Npm not installed? no problem
 
 ```bash
-export HUGO_VERSION=$(grep "FROM klakegg/hugo" Dockerfile | sed 's/FROM klakegg\/hugo://g' | sed 's/ AS builder//g')
-docker run --rm --interactive -v $(pwd):/src klakegg/hugo:${HUGO_VERSION}-ci /bin/bash -c "set -euo pipefail;npm install; npm run mdlint;"
+docker run --rm --interactive -v $(pwd):/src -w /src node:lts /bin/bash -c "set -euo pipefail; npm install; npm run mdlint;"
 ```
 
 
@@ -134,9 +128,7 @@ Add the quota to the test namespace:
 kubectl apply -f object-count-quota.yaml -n <namespace>
 ```
 
-
 ## Github Actions
-
 
 ### Build
 
@@ -148,13 +140,11 @@ The [build action](.github/workflows/build.yaml) is fired on Pull Requests does 
 * Triggers a redeployment
 * Comments in the PR where the PR Environments can be found
 
-
 ### PR Cleanup
 
 The [pr-cleanup action](.github/workflows/pr-cleanup.yaml) is fired when Pull Requests are closed and does the following
 
 * Uninstalls PR Helm Release
-
 
 ### Push Main
 
@@ -164,7 +154,6 @@ The [push main action](.github/workflows/push-main.yaml) is fired when a commit 
 * deploys the built container images to the container registry
 * Deploys the main Version on k8s using helm
 * Triggers a redeployment
-
 
 ## Helm
 
@@ -179,7 +168,6 @@ For debugging purposes use the `--dry-run` parameter
 ```bash
 helm install --dry-run --repo https://acend.github.io/helm-charts/  <release> acend-training-chart --values helm-chart/values.yaml -n <namespace>
 ```
-
 
 ## Contributions
 

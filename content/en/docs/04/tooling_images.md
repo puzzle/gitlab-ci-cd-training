@@ -38,13 +38,13 @@ Using freely available Container Images is risky. Be aware of the security const
 
 ## Task {{% param sectionnumber %}}.2: Build the application
 
-The example source is a Java 17 application. For that we use the [openjdk-17](https://catalog.redhat.com/software/containers/ubi9/openjdk-17/61ee7c26ed74b2ffb22b07f6) Image from Red Hat.
+The example source is a Java 25 application. For that we use the [openjdk-25](https://catalog.redhat.com/software/containers/ubi10/openjdk-25/61ee7c26ed74b2ffb22b07f6) Image from Red Hat.
 
 Create a new job inside `.gitlab-ci.yml` with the following configuration:
 
 * job name: `build_application`
 * stage: `build`
-* image: `registry.access.redhat.com/ubi9/openjdk-17:latest`
+* image: `registry.access.redhat.com/ubi10/openjdk-25:latest`
 * script:`./gradlew assemble`
 
 Don't forget to add the `build` stage to the stages list.

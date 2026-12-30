@@ -14,7 +14,7 @@ Image builds are done inside a package stage.
 Create a new job with the following configuration which runs inside the new `package` stage:
 
 * job name: `build_image`
-* image: `diemobiliar.azurecr.io/dlp-cicd-dockercli-image:254`
+* image: `docker:24.0.5-cli`
 * Add a tag block to select a suitable Runner
   ```yaml
   tags:
@@ -57,7 +57,7 @@ Mobi builder Image hier und im .gitlab-ci.yml raus nehmen und vom Teacher angebe
 
 Did you see the required variables inside the script? Also add the following variables to the variables block:
 
-* IMAGE_HOST: 'quay.io'
+* IMAGE_HOST: 'harbor.puzzle.ch'
 * IMAGE_REPOSITORY: 'puzzle'
 * IMAGE_NAME: 'example-spring-boot'
 

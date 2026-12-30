@@ -14,7 +14,11 @@ Execute following tasks
 
 * Include the template `Security/SAST.gitlab-ci.yml`
 * Include the template `templates/Secret-Detection.yml` from the same repository
-* Include the template `Security/License-Scanning.gitlab-ci.yml`
+* Include the template `Jobs/Container-Scanning.gitlab-ci.yml`
+* Include the template `Jobs/Code-Quality.gitlab-ci.yml`
+* Include the component `component: gitlab.com/components/slsa/provenance-signer@main` with `inputs: target_artifact: $ARTIFACT_NAME`
+* Internal template in pipeline
+
 
 Go to your GitLab project and check the pipeline for this lab. You should find the additional Jobs on the pipeline overview.
 
@@ -25,7 +29,7 @@ Updated `.gitlab-ci.yml` file for this lab:
 
 {{< details title="show solution" mode-switcher="normalexpertmode" >}}
 
-{{% readAndHighlight file="/manifests/11.0/11.1/.gitlab-ci.yml" code="true" lang="yaml" highlight="hl_lines=10-14" %}}
+{{% readAndHighlight file="/manifests/11.0/11.1/.gitlab-ci.yml" code="true" lang="yaml" highlight="hl_lines=8-25 47 53 89-91" %}}
 
 {{< /details >}}
 
@@ -124,6 +128,6 @@ Updated `.gitlab-ci.yml` file for this lab:
 
 {{< details title="show solution" mode-switcher="normalexpertmode" >}}
 
-{{% readAndHighlight file="/manifests/11.0/11.4/.gitlab-ci.yml" code="true" lang="yaml" highlight="hl_lines=62-64 67-68" %}}
+{{% readAndHighlight file="/manifests/11.0/11.4/.gitlab-ci.yml" code="true" lang="yaml" highlight="hl_lines=71-73 77-79" %}}
 
 {{< /details >}}
