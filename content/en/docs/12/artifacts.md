@@ -25,7 +25,7 @@ The `expire_in` keyword determines how long GitLab keeps the job artifacts. You 
 {{% alert color="primary" %}}
 **GitLab References**
 
-[GitLab `artifacts` keyword](https://docs.gitlab.com/ee/ci/yaml/README.html#artifacts)
+[GitLab `artifacts` keyword](https://docs.gitlab.com/ci/yaml/#artifacts)
 
 {{% /alert %}}
 
@@ -50,7 +50,7 @@ Updated `.gitlab-ci.yml` file for this lab:
 
 {{< details title="show solution" mode-switcher="normalexpertmode" >}}
 
-{{% readAndHighlight file="/manifests/12.0/.gitlab-ci.yml" code="true" lang="yaml" highlight="hl_lines=74-78" %}}
+{{% readAndHighlight file="/manifests/12.0/.gitlab-ci.yml" code="true" lang="yaml" highlight="hl_lines=84-88" %}}
 
 {{< /details >}}
 
@@ -64,7 +64,7 @@ Click on `Download` to get the Trivy report file and open it to see the report.
 
 ## Task {{% param sectionnumber %}}.3: Pipeline Artifacts Lab
 
-Go to your pipeline `Build` --> `Pipelines` and click on the download menu ⍗ to see the downloadable artifacts.
+Go to your pipeline `Build` --> `Artifacts` and see the downloadable artifacts.
 
 Then download them and open the JUnit test report.
 

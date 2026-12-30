@@ -10,15 +10,27 @@ include:
     file:
       - 'templates/k8s.yml'
       - 'templates/Secret-Detection.yml'
+  - template: Jobs/Secret-Detection.gitlab-ci.yml  # GitLab Template 
   - template: Security/SAST.gitlab-ci.yml
-  - template: Security/License-Scanning.gitlab-ci.yml
+  - template: Jobs/Container-Scanning.gitlab-ci.yml
+  - template: Jobs/Code-Quality.gitlab-ci.yml
+  - component: gitlab.com/components/slsa/provenance-signer@main
+    inputs:
+      target_artifact: $ARTIFACT_NAME
+
+.image_and_tags:
+  image: registry.access.redhat.com/ubi10/openjdk-25:latest
+  tags:
+    - build
+    - mobiliar
 
 variables:
   GIT_STRATEGY: 'clone'
   COMPILE: 'false'
-  IMAGE_HOST: 'quay.io'
+  IMAGE_HOST: 'harbor.puzzle.ch'
   IMAGE_REPOSITORY: 'puzzle'
   IMAGE_NAME: 'example-spring-boot'
+  ARTIFACT_NAME: 'build/test-results/test/**/TEST-*.xml'
 
 default:
   timeout: 5 minutes
@@ -32,25 +44,22 @@ info:
 
 build_application:
   stage: build
-  tags:
-    - build
-    - mobiliar
-  image: registry.access.redhat.com/ubi9/openjdk-17:latest
+  extends: .image_and_tags
   script:
     - ./gradlew assemble
 
 test_application:
   stage: test
-  image: registry.access.redhat.com/ubi9/openjdk-17:latest
+  extends: .image_and_tags
   script:
-    - ./gradlew check
+    - ./gradlew check --no-daemon
   artifacts:
     when: always
     reports:
-      junit: build/test-results/test/**/TEST-*.xml
+      junit: $ARTIFACT_NAME
 
 build_image:
-  image: diemobiliar.azurecr.io/dlp-cicd-dockercli-image:254
+  image: docker:24.0.5-cli
   tags:
     - build
     - mobiliar
@@ -82,11 +91,9 @@ deploy_to_prod:
 
 deploy_to_k8s:
   stage: deploy
-  extends: .kubectl
-  tags:
-    - build
-    - mobiliar
+  extends: 
+    - .image_and_tags
+    - .kubectl
   script:
     - echo "deploy your stuff here with kubectl commands"
     - kubectl version --client --short
-

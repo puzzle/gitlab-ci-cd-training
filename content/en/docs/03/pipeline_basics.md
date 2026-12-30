@@ -10,11 +10,11 @@ As we learned in the previous chapter, each Job must consist of at least one `sc
 {{% alert color="primary" %}}
 **GitLab References**
 
-[GitLab script keyword](https://docs.gitlab.com/ee/ci/yaml/README.html#script)
+[GitLab script keyword](https://docs.gitlab.com/ci/yaml/#script)
 
-[GitLab before_script keyword](https://docs.gitlab.com/ee/ci/yaml/README.html#before_script)
+[GitLab before_script keyword](https://docs.gitlab.com/ci/yaml/#before_script)
 
-[GitLab after_script keyword](https://docs.gitlab.com/ee/ci/yaml/README.html#after_script)
+[GitLab after_script keyword](https://docs.gitlab.com/ci/yaml/#after_script)
 
 [GitLab tags keyword](https://docs.gitlab.com/ee/ci/yaml/index.html#tags)
 
@@ -98,7 +98,10 @@ Execute this script after the normal script.
 
 ### {{% param sectionnumber %}}.5: Runner Tags
 
-What is a GitLab runner? A runner is an isolated (virtual) machine that picks up builds through the coordinator API of GitLab CI. A runner can be specific to a certain project or serve any project in GitLab CI. A runner that serves all projects is called a shared runner. You can setup multiple runners with different capabilities for different use-cases. Use tags to select a specific runner from the list of all runners that are available for the project. For example, if you have an OS X runner with tag osx and a Windows runner with tag windows, you can run a job on each platform:
+What is a GitLab runner? GitLab Runner is an open-source application that executes CI/CD pipeline jobs defined in a .gitlab-ci.yml file and sends the results back to GitLab. When you push code or trigger a pipeline, GitLab queues the jobs, and a runner picks them up to run tasks like building code, running tests, or deploying apps.
+
+A runner can be specific to a certain project or serve any project in GitLab CI. A runner that serves all projects is called a shared runner. You can setup multiple runners with different capabilities for different use-cases. Use tags to select a specific runner from the list of all runners that are available for the project. Go to your `project -> Settings > CI/CD > Runners` to see assigned project runners and whether instance/group runners are enabled for that project.
+For example, if you have an OS X runner with tag osx and a Windows runner with tag windows, you can run a job on each platform:
 
 ```yaml
 windows job:

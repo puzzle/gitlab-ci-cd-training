@@ -7,7 +7,7 @@ stages:
 variables:
   GIT_STRATEGY: 'clone'
   COMPILE: 'false'
-  IMAGE_HOST: 'quay.io'
+  IMAGE_HOST: 'harbor.puzzle.ch'
   IMAGE_REPOSITORY: 'puzzle'
   IMAGE_NAME: 'example-spring-boot'
 
@@ -22,13 +22,13 @@ build_application:
   tags:
     - build
     - mobiliar
-  image: registry.access.redhat.com/ubi9/openjdk-17:latest
+  image: registry.access.redhat.com/ubi10/openjdk-25:latest
   script:
     - ./gradlew assemble
 
 test_application:
   stage: test
-  image: registry.access.redhat.com/ubi9/openjdk-17:latest
+  image: registry.access.redhat.com/ubi10/openjdk-25:latest
   script:
     - ./gradlew check
   artifacts:
@@ -37,7 +37,7 @@ test_application:
       junit: build/test-results/test/**/TEST-*.xml
 
 build_image:
-  image: diemobiliar.azurecr.io/dlp-cicd-dockercli-image:254
+  image: docker:24.0.5-cli
   tags:
     - build
     - mobiliar

@@ -1,5 +1,5 @@
 test_application:
   stage: test
-  image: registry.access.redhat.com/ubi9/openjdk-17:latest
+  image: registry.access.redhat.com/ubi10/openjdk-25:latest
   script:
     - ./gradlew check

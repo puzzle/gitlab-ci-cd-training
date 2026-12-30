@@ -20,9 +20,9 @@ In this lab we will talk about the variables in the `gitlab-ci.yml` file only.
 {{% alert color="primary" %}}
 **GitLab References**
 
-[GitLab Variables](https://docs.gitlab.com/ee/ci/variables/)
+[GitLab CI/CD Variables](https://docs.gitlab.com/ee/ci/variables/)
 
-[GitLab Variables keyword](https://docs.gitlab.com/ee/ci/yaml/README.html#variables)
+[GitLab Variables keyword](https://docs.gitlab.com/ci/yaml/#variables)
 {{% /alert %}}
 
 
@@ -101,7 +101,7 @@ Define following two secret variables in your project
 
 * USERNAME = fooser
 * PASSWORD = bassword
-  * as a masked variable
+  * as a **masked** variable
 
 Then add a new script line at the end of the info job with following command `echo "Username is ${USERNAME} with password ${PASSWORD}"`
 

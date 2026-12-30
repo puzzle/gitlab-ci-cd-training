@@ -10,13 +10,13 @@ In this section we will show you different options how to control the job execut
 {{% alert color="primary" %}}
 **GitLab References**
 
-[GitLab `only` / `except` keyword](https://docs.gitlab.com/ee/ci/yaml/README.html#only--except)
+[GitLab `only` / `except` keyword **deprecated**](https://docs.gitlab.com/ci/yaml/deprecated_keywords/#only--except)
 
-[GitLab `rules`keyword](https://docs.gitlab.com/ee/ci/yaml/index.html#rules)
+[GitLab `rules`keyword](https://docs.gitlab.com/ci/yaml/#rules)
 
-[GitLab `when` keyword](https://docs.gitlab.com/ee/ci/yaml/README.html#when)
+[GitLab `when` keyword](https://docs.gitlab.com/ci/yaml/#when)
 
-[GitLab `allow_failure` keyword](https://docs.gitlab.com/ee/ci/yaml/README.html#allow_failure)
+[GitLab `allow_failure` keyword](https://docs.gitlab.com/ci/yaml/#allow_failure)
 {{% /alert %}}
 
 

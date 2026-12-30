@@ -3,11 +3,6 @@
 GitLab CI/CD Training Description
 
 
-## Techlab last given
-
-26.10.2023
-
-
 ## Content Sections
 
 The training content resides within the [content](content) directory.
@@ -68,8 +63,8 @@ In order to only render text if **all** of multiple conditions do not apply simp
 {{% onlyWhenNot variant1 %}}
 {{% onlyWhenNot variant2 %}}
 This is only rendered when `enabledModule` in `config.toml` **does not** contain `variant1` **nor** `variant2`.
-{{% /onlyWhen %}}
-{{% /onlyWhen %}}
+{{% /onlyWhenNot %}}
+{{% /onlyWhenNot %}}
 ```
 
 
@@ -78,7 +73,7 @@ This is only rendered when `enabledModule` in `config.toml` **does not** contain
 Build the image:
 
 ```bash
-docker build <--build-arg TRAINING_HUGO_ENV=...> -t puzzle/gitlab-ci-cd-training .
+docker build [--build-arg TRAINING_HUGO_ENV=...] -t puzzle/gitlab-ci-cd-training .
 ```
 
 Run it locally:
@@ -94,15 +89,15 @@ To develop locally we don't want to rebuild the entire container image every tim
 We simply mount the working directory into a running container, where hugo is started in the server mode.
 
 ```bash
-export HUGO_VERSION=$(grep "FROM klakegg/hugo" Dockerfile | sed 's/FROM klakegg\/hugo://g' | sed 's/ AS builder//g')
-docker run --rm --interactive --publish 8080:8080 -v $(pwd):/src klakegg/hugo:${HUGO_VERSION} server -p 8080 --bind 0.0.0.0
+export HUGO_VERSION=$(grep "FROM ghcr.io/gohugoio/hugo" Dockerfile | sed 's/FROM ghcr.io\/gohugoio\/hugo://g' | sed 's/ AS builder//g')
+docker run --rm --interactive --publish 8080:8080 -v $(pwd):/src ghcr.io/gohugoio/hugo:${HUGO_VERSION} server -p 8080 --bind 0.0.0.0
 ```
 
 use the following command to set the hugo environment
 
 ```bash
-export HUGO_VERSION=$(grep "FROM klakegg/hugo" Dockerfile | sed 's/FROM klakegg\/hugo://g' | sed 's/ AS builder//g')
-docker run --rm --interactive --publish 8080:8080 -v $(pwd):/src klakegg/hugo:${HUGO_VERSION} server --environment=<environment> -p 8080 --bind 0.0.0.0
+export HUGO_VERSION=$(grep "FROM ghcr.io/gohugoio/hugo" Dockerfile | sed 's/FROM ghcr.io\/gohugoio\/hugo://g' | sed 's/ AS builder//g')
+docker run --rm --interactive --publish 8080:8080 -v $(pwd):/src ghcr.io/gohugoio/hugo:${HUGO_VERSION} server --environment=<environment> -p 8080 --bind 0.0.0.0
 ```
 
 
@@ -121,8 +116,7 @@ npm run mdlint
 Npm not installed? no problem
 
 ```bash
-export HUGO_VERSION=$(grep "FROM klakegg/hugo" Dockerfile | sed 's/FROM klakegg\/hugo://g' | sed 's/ AS builder//g')
-docker run --rm --interactive -v $(pwd):/src klakegg/hugo:${HUGO_VERSION}-ci /bin/bash -c "set -euo pipefail;npm install; npm run mdlint;"
+docker run --rm --interactive -v $(pwd):/src -w /src node:lts /bin/bash -c "set -euo pipefail; npm install; npm run mdlint;"
 ```
 
 

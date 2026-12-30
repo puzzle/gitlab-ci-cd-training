@@ -15,7 +15,7 @@ Create a new job inside `.gitlab-ci.yml` with the following configuration:
 
 * job name: `test_application`
 * stage: `test`
-* image: `registry.access.redhat.com/ubi9/openjdk-17:latest`
+* image: `registry.access.redhat.com/ubi10/openjd2517:latest`
 * script:`./gradlew check`
 
 {{% details title="test job solution" mode-switcher="normalexpertmode" %}}
